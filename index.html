@@ -1,1 +1,247 @@
-Hello 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Manasi Industrial Solution delivers industrial automation, electrical control panels, PLC and HMI systems, and special purpose machines.">
+  <title>Manasi Industrial Solution | Automation & Control Systems</title>
+  <style>
+    :root {
+      --navy: #101d31;
+      --navy-2: #172b46;
+      --blue: #1769aa;
+      --cyan: #20b8d2;
+      --orange: #f2a23a;
+      --ink: #182638;
+      --muted: #637287;
+      --pale: #f3f7fb;
+      --line: #e2e9f0;
+      --white: #fff;
+      --radius: 18px;
+      --shadow: 0 18px 50px rgba(16,29,49,.10);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; font-family: Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; color: var(--ink); line-height: 1.6; background: #fff; }
+    a { color: inherit; text-decoration: none; }
+    .container { width: min(1160px, calc(100% - 44px)); margin: auto; }
+    .topbar { background: #0b1728; color: #c8d5e4; font-size: 12px; letter-spacing: .04em; }
+    .topbar .container { min-height: 36px; display:flex; justify-content:space-between; align-items:center; gap:16px; }
+    .topbar strong { color:#fff; font-weight:600; }
+    header { position: sticky; top:0; z-index:20; background:rgba(255,255,255,.94); backdrop-filter: blur(14px); border-bottom:1px solid rgba(226,233,240,.8); }
+    .nav { min-height:78px; display:flex; align-items:center; justify-content:space-between; gap:24px; }
+    .brand { display:flex; align-items:center; gap:12px; font-weight:800; letter-spacing:-.03em; color:var(--navy); line-height:1.05; }
+    .brand-mark { width:42px; height:42px; border-radius:12px; display:grid; place-items:center; color:#fff; font-size:18px; font-weight:900; background:linear-gradient(140deg,var(--blue),var(--cyan)); box-shadow:0 8px 18px rgba(23,105,170,.22); }
+    .brand small { display:block; margin-top:5px; font-size:9px; letter-spacing:.18em; color:var(--muted); font-weight:700; }
+    .nav-links { display:flex; align-items:center; gap:28px; font-size:13px; font-weight:650; color:#405169; }
+    .nav-links a:hover { color:var(--blue); }
+    .btn { display:inline-flex; align-items:center; justify-content:center; gap:9px; padding:13px 19px; border-radius:9px; background:var(--orange); color:#182638; font-size:13px; font-weight:800; border:0; transition:.2s ease; cursor:pointer; }
+    .btn:hover { transform:translateY(-2px); box-shadow:0 10px 22px rgba(242,162,58,.25); }
+    .btn-dark { background:var(--blue); color:#fff; }
+    .btn-outline { background:transparent; border:1px solid rgba(255,255,255,.35); color:#fff; }
+    .menu-toggle { display:none; border:0; background:none; font-size:25px; color:var(--navy); }
+    .hero { position:relative; overflow:hidden; background:var(--navy); color:#fff; }
+    .hero:before { content:""; position:absolute; width:620px; height:620px; border:1px solid rgba(32,184,210,.18); border-radius:50%; right:-170px; top:-270px; box-shadow:0 0 0 55px rgba(32,184,210,.035),0 0 0 110px rgba(32,184,210,.025); }
+    .hero:after { content:""; position:absolute; inset:0; opacity:.12; background-image:linear-gradient(rgba(255,255,255,.15) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.15) 1px,transparent 1px); background-size:48px 48px; mask-image:linear-gradient(90deg,black,transparent 75%); }
+    .hero-grid { position:relative; z-index:1; display:grid; grid-template-columns:1.05fr .95fr; gap:56px; align-items:center; padding:92px 0 100px; }
+    .eyebrow { display:inline-flex; align-items:center; gap:9px; color:#80d9e8; text-transform:uppercase; letter-spacing:.17em; font-size:10px; font-weight:800; }
+    .eyebrow:before { content:""; width:26px; height:2px; background:var(--orange); }
+    h1 { margin:22px 0 20px; max-width:650px; font-size:clamp(39px,5.4vw,66px); line-height:1.05; letter-spacing:-.055em; }
+    h1 span { color:#4dc7da; }
+    .hero-copy { max-width:530px; color:#c0cede; font-size:16px; line-height:1.8; }
+    .hero-actions { display:flex; gap:12px; flex-wrap:wrap; margin-top:30px; }
+    .hero-note { display:flex; align-items:center; gap:10px; margin-top:35px; color:#aab9ca; font-size:12px; }
+    .hero-note b { color:#fff; }
+    .hero-visual { min-height:390px; position:relative; display:grid; place-items:center; }
+    .machine-card { width:min(100%,450px); min-height:330px; border:1px solid rgba(255,255,255,.18); border-radius:24px; padding:25px; background:linear-gradient(145deg,rgba(255,255,255,.12),rgba(255,255,255,.035)); box-shadow:0 30px 70px rgba(0,0,0,.25); backdrop-filter:blur(8px); position:relative; }
+    .machine-top { display:flex; justify-content:space-between; align-items:center; color:#c7d8e8; font-size:10px; letter-spacing:.12em; text-transform:uppercase; }
+    .status { display:flex; align-items:center; gap:7px; color:#9de6c0; letter-spacing:.04em; }
+    .status:before { content:""; width:7px; height:7px; background:#55d995; border-radius:50%; box-shadow:0 0 12px #55d995; }
+    .control-screen { margin:25px auto 18px; width:78%; height:150px; border:8px solid #263b55; border-radius:12px; background:linear-gradient(145deg,#d8f4f4,#8acbd4); box-shadow:inset 0 0 30px rgba(14,73,92,.16),0 12px 20px rgba(0,0,0,.2); padding:15px; color:#16384c; }
+    .screen-head { display:flex; justify-content:space-between; font-size:9px; font-weight:900; letter-spacing:.08em; }
+    .screen-bars { display:flex; align-items:end; gap:8px; height:76px; margin-top:9px; }
+    .screen-bars i { display:block; flex:1; border-radius:3px 3px 0 0; background:#2389a5; opacity:.85; }
+    .screen-bars i:nth-child(1){height:35%}.screen-bars i:nth-child(2){height:62%}.screen-bars i:nth-child(3){height:48%}.screen-bars i:nth-child(4){height:84%}.screen-bars i:nth-child(5){height:70%}.screen-bars i:nth-child(6){height:96%}
+    .machine-controls { display:flex; justify-content:center; gap:13px; }
+    .machine-controls i { width:18px; height:18px; border-radius:50%; background:#304964; border:3px solid #6c8198; }
+    .machine-controls i:nth-child(2){background:#e2a13c}.machine-controls i:nth-child(3){background:#42c58b}
+    .visual-tag { position:absolute; padding:12px 15px; border-radius:12px; background:#fff; color:var(--navy); box-shadow:var(--shadow); font-size:11px; font-weight:800; }
+    .visual-tag small { display:block; color:var(--muted); font-size:9px; font-weight:600; margin-top:2px; }
+    .tag-one { left:-18px; bottom:38px; }.tag-two { right:-15px; top:65px; }
+    .trust-strip { background:#fff; border-bottom:1px solid var(--line); }
+    .trust-grid { display:grid; grid-template-columns:repeat(4,1fr); padding:24px 0; gap:20px; }
+    .trust-item { display:flex; align-items:center; gap:12px; color:#4d5e73; font-size:12px; font-weight:700; }
+    .trust-icon { width:34px; height:34px; border-radius:10px; background:#eaf5fb; color:var(--blue); display:grid; place-items:center; font-size:16px; }
+    section { padding:88px 0; }
+    .section-head { max-width:650px; margin-bottom:38px; }
+    .section-kicker { color:var(--blue); font-size:10px; text-transform:uppercase; letter-spacing:.18em; font-weight:850; }
+    h2 { margin:10px 0 14px; color:var(--navy); font-size:clamp(29px,3.5vw,42px); line-height:1.13; letter-spacing:-.045em; }
+    .section-head p { margin:0; color:var(--muted); font-size:15px; }
+    .services { background:var(--pale); }
+    .service-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; }
+    .service-card { background:#fff; border:1px solid var(--line); border-radius:var(--radius); padding:27px; min-height:245px; transition:.22s ease; }
+    .service-card:hover { transform:translateY(-5px); box-shadow:var(--shadow); border-color:#c9e4f2; }
+    .service-icon { width:48px; height:48px; display:grid; place-items:center; border-radius:13px; color:var(--blue); background:#eaf5fb; font-size:22px; margin-bottom:22px; }
+    .service-card h3 { margin:0 0 9px; color:var(--navy); font-size:17px; letter-spacing:-.02em; }
+    .service-card p { margin:0; color:var(--muted); font-size:13px; line-height:1.75; }
+    .service-card a { display:inline-block; margin-top:18px; color:var(--blue); font-size:12px; font-weight:800; }
+    .about-grid { display:grid; grid-template-columns:.9fr 1.1fr; gap:70px; align-items:center; }
+    .about-visual { min-height:370px; position:relative; border-radius:22px; overflow:hidden; background:linear-gradient(135deg,#132842,#1e5a7b); padding:28px; display:flex; align-items:end; }
+    .about-visual:before { content:""; position:absolute; width:280px; height:280px; border:1px solid rgba(99,220,230,.4); border-radius:50%; top:-70px; right:-30px; box-shadow:0 0 0 35px rgba(99,220,230,.07),0 0 0 70px rgba(99,220,230,.04); }
+    .panel-art { position:absolute; top:48px; left:50%; transform:translateX(-50%); width:205px; height:225px; border-radius:10px; background:linear-gradient(120deg,#d8e2e9,#8fa4b4); border:8px solid #526b80; box-shadow:0 25px 40px rgba(0,0,0,.25); padding:14px; }
+    .panel-art:before { content:""; display:block; height:12px; border-radius:3px; background:#1b3851; margin-bottom:12px; }
+    .panel-row { display:flex; gap:7px; margin:8px 0; }
+    .panel-row i { display:block; flex:1; height:32px; background:#344e65; border-radius:3px; }
+    .panel-row i:nth-child(2){background:#d5a04a}.panel-row i:nth-child(3){background:#548f80}
+    .about-caption { position:relative; z-index:1; color:#fff; }
+    .about-caption strong { display:block; font-size:22px; letter-spacing:-.03em; }.about-caption span { color:#c2d4e2; font-size:12px; }
+    .about-copy p { color:var(--muted); font-size:14px; }
+    .check-list { display:grid; grid-template-columns:1fr 1fr; gap:12px 18px; margin:24px 0 30px; }
+    .check { display:flex; align-items:flex-start; gap:9px; font-size:12px; font-weight:700; color:#34465c; }
+    .check b { color:#1ba47a; font-size:15px; line-height:1.2; }
+    .process { background:#101d31; color:#fff; }
+    .process h2 { color:#fff; }.process .section-head p { color:#b5c4d4; }
+    .process-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:16px; }
+    .process-step { border-top:1px solid rgba(255,255,255,.2); padding:22px 14px 0 0; }
+    .step-no { color:var(--cyan); font-size:12px; font-weight:900; letter-spacing:.1em; }
+    .process-step h3 { font-size:16px; margin:12px 0 7px; }.process-step p { color:#aebdce; font-size:12px; margin:0; }
+    .cta { padding:68px 0; background:linear-gradient(110deg,#1769aa,#123d68); color:#fff; }
+    .cta-inner { display:flex; align-items:center; justify-content:space-between; gap:30px; }
+    .cta h2 { color:#fff; margin:0 0 8px; font-size:clamp(26px,3vw,36px); }.cta p { color:#d2e3f1; margin:0; font-size:14px; }
+    .contact-grid { display:grid; grid-template-columns:.8fr 1.2fr; gap:55px; }
+    .contact-info { color:var(--muted); font-size:14px; }
+    .contact-line { display:flex; gap:13px; margin:22px 0; align-items:flex-start; }
+    .contact-line b { color:var(--blue); font-size:18px; }
+    .contact-line strong { display:block; color:var(--navy); font-size:12px; margin-bottom:3px; }
+    .contact-form { padding:28px; background:#fff; border:1px solid var(--line); border-radius:18px; box-shadow:var(--shadow); }
+    .form-grid { display:grid; grid-template-columns:1fr 1fr; gap:15px; }
+    label { display:block; color:#405169; font-size:11px; font-weight:800; margin-bottom:6px; }
+    input, select, textarea { width:100%; border:1px solid #dbe4ec; border-radius:8px; padding:12px 13px; font:inherit; font-size:13px; color:var(--ink); background:#fbfdff; outline:none; }
+    input:focus, select:focus, textarea:focus { border-color:var(--blue); box-shadow:0 0 0 3px rgba(23,105,170,.1); }
+    .field { margin-bottom:15px; }.full { grid-column:1/-1; } textarea { min-height:105px; resize:vertical; }
+    .form-note { color:#7b8998; font-size:10px; margin:12px 0 0; }
+    footer { background:#0b1728; color:#aebdce; padding:27px 0; font-size:11px; }
+    .footer-inner { display:flex; justify-content:space-between; align-items:center; gap:20px; }
+    footer strong { color:#fff; }
+    @media(max-width:900px) {
+      .nav-links { gap:16px; }.hero-grid { gap:25px; }.about-grid { gap:35px; }
+      .service-grid { grid-template-columns:repeat(2,1fr); }.trust-grid { grid-template-columns:repeat(2,1fr); }
+    }
+    @media(max-width:700px) {
+      .topbar .container { justify-content:center; text-align:center; }.topbar .container span:last-child { display:none; }
+      .nav { min-height:68px; }.menu-toggle { display:block; }.nav-links { display:none; position:absolute; top:68px; left:0; right:0; padding:20px 24px; background:#fff; border-bottom:1px solid var(--line); flex-direction:column; align-items:flex-start; gap:18px; }
+      .nav-links.open { display:flex; }.nav > .btn { display:none; }
+      .hero-grid { grid-template-columns:1fr; padding:68px 0 75px; }.hero-visual { min-height:340px; margin:0 12px; }.machine-card { min-height:300px; }.tag-one { left:-10px; }.tag-two { right:-10px; }
+      section { padding:68px 0; }.trust-grid { gap:16px; }.trust-item { font-size:11px; }
+      .service-grid { grid-template-columns:1fr; }.about-grid,.contact-grid { grid-template-columns:1fr; gap:35px; }.about-visual { min-height:340px; }
+      .process-grid { grid-template-columns:1fr 1fr; row-gap:28px; }.cta-inner { align-items:flex-start; flex-direction:column; }
+      .form-grid { grid-template-columns:1fr; }.full { grid-column:auto; }.footer-inner { flex-direction:column; align-items:flex-start; }
+    }
+    @media(max-width:390px) { .container { width:min(100% - 30px,1160px); }.hero-actions .btn { width:100%; }.process-grid { grid-template-columns:1fr; } }
+  </style>
+</head>
+<body>
+  <div class="topbar"><div class="container"><span><strong>ENGINEERED FOR PERFORMANCE</strong> &nbsp;|&nbsp; Industrial Automation & Manufacturing</span><span>Solutions built around your production needs</span></div></div>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#home" aria-label="Manasi Industrial Solution home"><span class="brand-mark">M</span><span>MANASI INDUSTRIAL<small> SOLUTION</small></span></a>
+      <button class="menu-toggle" aria-label="Toggle navigation" onclick="document.querySelector('.nav-links').classList.toggle('open')">☰</button>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="#home">Home</a><a href="#services">Solutions</a><a href="#about">About Us</a><a href="#process">Our Approach</a><a href="#contact">Contact</a>
+      </nav>
+      <a class="btn btn-dark" href="#contact">Discuss Your Project <span>↗</span></a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow">Industrial automation & engineering</div>
+          <h1>Smarter systems.<br><span>Stronger production.</span></h1>
+          <p class="hero-copy">Practical automation and manufacturing solutions designed to make your operations more efficient, reliable, and ready for what’s next.</p>
+          <div class="hero-actions"><a class="btn" href="#contact">Talk to Our Team <span>↗</span></a><a class="btn btn-outline" href="#services">Explore Our Solutions</a></div>
+          <div class="hero-note"><b>From concept to commissioning</b><span>•</span><span>Built around your process</span></div>
+        </div>
+        <div class="hero-visual" aria-label="Illustration of an industrial automation control system">
+          <div class="machine-card">
+            <div class="machine-top"><span>Automation control interface</span><span class="status">SYSTEM ONLINE</span></div>
+            <div class="control-screen"><div class="screen-head"><span>PRODUCTION MONITOR</span><span>LIVE DATA</span></div><div class="screen-bars"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+            <div class="machine-controls"><i></i><i></i><i></i><i></i><i></i></div>
+          </div>
+          <div class="visual-tag tag-one">PLC & HMI<small>Intelligent control</small></div>
+          <div class="visual-tag tag-two">CUSTOM SPM<small>Purpose-built machinery</small></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="trust-strip"><div class="container trust-grid">
+      <div class="trust-item"><span class="trust-icon">⌘</span>Application-focused engineering</div>
+      <div class="trust-item"><span class="trust-icon">⚙</span>Custom-built solutions</div>
+      <div class="trust-item"><span class="trust-icon">▦</span>Integrated control systems</div>
+      <div class="trust-item"><span class="trust-icon">✓</span>Support through project stages</div>
+    </div></div>
+
+    <section class="services" id="services">
+      <div class="container">
+        <div class="section-head"><div class="section-kicker">What we do</div><h2>Integrated solutions for modern manufacturing</h2><p>From electrical control and machine automation to custom-built equipment, we help turn production requirements into dependable engineering solutions.</p></div>
+        <div class="service-grid">
+          <article class="service-card"><div class="service-icon">▤</div><h3>Electrical Control Panels</h3><p>Design and manufacturing of control panels, PLC panels, PCC, MCC, and machine control systems to suit application requirements.</p><a href="#contact">Enquire about panels ↗</a></article>
+          <article class="service-card"><div class="service-icon">⌘</div><h3>Industrial Automation</h3><p>Automation solutions using PLC, HMI, drives, sensors, and control components to improve process control and repeatability.</p><a href="#contact">Explore automation ↗</a></article>
+          <article class="service-card"><div class="service-icon">⚙</div><h3>Special Purpose Machines</h3><p>Custom SPM design and development based on your production process, cycle-time goals, and part-handling requirements.</p><a href="#contact">Discuss an SPM ↗</a></article>
+          <article class="service-card"><div class="service-icon">◉</div><h3>PLC & HMI Systems</h3><p>Control logic, operator interfaces, machine sequencing, and monitoring solutions for clear and efficient operation.</p><a href="#contact">Discuss PLC / HMI ↗</a></article>
+          <article class="service-card"><div class="service-icon">⟳</div><h3>Machine Retrofitting</h3><p>Control upgrades and automation retrofits to modernize existing equipment and extend its useful working life.</p><a href="#contact">Upgrade your machine ↗</a></article>
+          <article class="service-card"><div class="service-icon">⌁</div><h3>Electrical & Automation Support</h3><p>Practical technical assistance for troubleshooting, modifications, commissioning, and ongoing system improvement.</p><a href="#contact">Get technical support ↗</a></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="container about-grid">
+        <div class="about-visual"><div class="panel-art"><div class="panel-row"><i></i><i></i><i></i></div><div class="panel-row"><i></i><i></i><i></i></div><div class="panel-row"><i></i><i></i><i></i></div><div class="panel-row"><i></i><i></i><i></i></div></div><div class="about-caption"><strong>Engineered around your needs.</strong><span>Automation • Electrical • Manufacturing</span></div></div>
+        <div class="about-copy"><div class="section-kicker">About Manasi Industrial Solution</div><h2>Engineering that understands your process.</h2><p>Manasi Industrial Solution works with manufacturers to develop practical electrical, automation, and machine-building solutions. We focus on understanding the application first, then engineering a system that fits the production requirement.</p><p>Whether you need a new control panel, an automation upgrade, or a purpose-built SPM, our goal is to deliver a solution that supports consistent and efficient operation.</p>
+          <div class="check-list"><div class="check"><b>✓</b>Application-led design</div><div class="check"><b>✓</b>Custom engineering</div><div class="check"><b>✓</b>Integrated solutions</div><div class="check"><b>✓</b>Project-focused support</div></div>
+          <a class="btn btn-dark" href="#contact">Work With Us <span>↗</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="process" id="process">
+      <div class="container">
+        <div class="section-head"><div class="section-kicker">How we work</div><h2>A clear path from requirement to production.</h2><p>Every project starts with your application and moves through a structured engineering process.</p></div>
+        <div class="process-grid">
+          <div class="process-step"><div class="step-no">01 / UNDERSTAND</div><h3>Requirement study</h3><p>We understand your process, production goals, operating conditions, and constraints.</p></div>
+          <div class="process-step"><div class="step-no">02 / ENGINEER</div><h3>Design & planning</h3><p>We develop the electrical, automation, or machine concept around the application.</p></div>
+          <div class="process-step"><div class="step-no">03 / BUILD</div><h3>Manufacture & integrate</h3><p>Components and systems are assembled and integrated for the intended operation.</p></div>
+          <div class="process-step"><div class="step-no">04 / DELIVER</div><h3>Test & commission</h3><p>We support validation, commissioning, and handover for production use.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta"><div class="container cta-inner"><div><h2>Have a project in mind?</h2><p>Tell us what you want to automate, control, or manufacture.</p></div><a class="btn" href="#contact">Start a Conversation <span>↗</span></a></div></section>
+
+    <section id="contact">
+      <div class="container contact-grid">
+        <div><div class="section-kicker">Get in touch</div><h2>Let’s discuss your next project.</h2><p class="contact-info">Share your requirement and our team can connect with you to understand the application and discuss the next steps.</p>
+          <div class="contact-line"><b>⌖</b><div><strong>Location</strong><span>Add your business address / service area</span></div></div>
+          <div class="contact-line"><b>☎</b><div><strong>Phone</strong><span>Add your business phone number</span></div></div>
+          <div class="contact-line"><b>✉</b><div><strong>Email</strong><span>Add your business email address</span></div></div>
+        </div>
+        <form class="contact-form" onsubmit="event.preventDefault(); alert('Please connect this form to your business email or website backend before publishing.');">
+          <div class="form-grid">
+            <div class="field"><label for="name">YOUR NAME</label><input id="name" name="name" placeholder="Enter your name" required></div>
+            <div class="field"><label for="company">COMPANY</label><input id="company" name="company" placeholder="Company name"></div>
+            <div class="field"><label for="email">EMAIL ADDRESS</label><input id="email" name="email" type="email" placeholder="you@company.com" required></div>
+            <div class="field"><label for="phone">PHONE NUMBER</label><input id="phone" name="phone" type="tel" placeholder="Your contact number"></div>
+            <div class="field full"><label for="service">WHAT DO YOU NEED?</label><select id="service" name="service"><option value="">Select a solution</option><option>Electrical Control Panel</option><option>Industrial Automation</option><option>Special Purpose Machine (SPM)</option><option>PLC / HMI System</option><option>Machine Retrofitting</option><option>Other</option></select></div>
+            <div class="field full"><label for="message">PROJECT DETAILS</label><textarea id="message" name="message" placeholder="Briefly describe your requirement..."></textarea></div>
+            <div class="field full"><button class="btn btn-dark" type="submit">Send Enquiry <span>↗</span></button><p class="form-note">Website setup note: connect this form to your email or server before publishing so enquiries are delivered to you.</p></div>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+  <footer><div class="container footer-inner"><span>© <span id="year"></span> <strong>Manasi Industrial Solution</strong>. All rights reserved.</span><span>Industrial Automation · Electrical Control Panels · SPM Systems</span></div></footer>
+  <script>document.getElementById('year').textContent = new Date().getFullYear(); document.querySelectorAll('.nav-links a').forEach(a => a.addEventListener('click', () => document.querySelector('.nav-links').classList.remove('open')));</script>
+</body>
+</html>
