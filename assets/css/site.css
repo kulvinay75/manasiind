@@ -425,6 +425,35 @@ section.tight { padding: 64px 0; }
 .site-footer a:hover { color: #FF8A5B; }
 .foot-bottom { margin-top: 56px; padding: 22px 0; border-top: 1px solid rgba(255,255,255,.1); display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; font-family: var(--f-mono); font-size: .74rem; letter-spacing: .06em; }
 
+/* QR code / business profile link
+   Mouse/trackpad devices see the QR code to scan with a phone;
+   touch devices (phones, tablets) see a tappable link instead. */
+.qr { display: flex; align-items: center; gap: 22px; }
+.qr-code { flex: 0 0 auto; display: block; background: #fff; padding: 8px; border-radius: var(--radius); line-height: 0; }
+.qr-code img { width: 132px; height: 132px; image-rendering: pixelated; }
+.qr h3 { font-size: 1.35rem; text-transform: uppercase; margin: 0 0 6px; }
+.qr p { margin: 0; color: var(--steel); font-size: .95rem; }
+.qr-tap {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-family: var(--f-display); font-weight: 600; font-size: 1.05rem; letter-spacing: .06em; text-transform: uppercase;
+  text-decoration: none; color: #fff; background: var(--navy); padding: 11px 18px; border-radius: var(--radius);
+}
+.qr-tap:hover { background: var(--orange); }
+.qr-card { margin-top: 28px; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 20px 24px; }
+.qr-card .qr-code { border: 1px solid var(--line); }
+.qr-foot { margin-top: 26px; gap: 16px; }
+.qr-foot .qr-code img { width: 96px; height: 96px; }
+.qr-foot h3 { color: #fff; font-size: 1.1rem; }
+.qr-foot p { color: var(--steel-300); font-size: .88rem; }
+.site-footer .qr-tap { color: #fff; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.2); }
+.site-footer .qr-tap:hover { background: var(--orange); border-color: var(--orange); color: #fff; }
+
+@media (hover: hover) and (pointer: fine) { .qr-tap { display: none; } }
+@media (hover: none), (pointer: coarse) {
+  .qr-code, .qr-desk { display: none; }
+  .qr h3 { margin-bottom: 10px; }
+}
+
 /* WhatsApp float */
 .wa-float {
   position: fixed; right: 20px; bottom: 20px; z-index: 60;
