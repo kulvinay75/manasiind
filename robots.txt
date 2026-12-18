@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://manasiind.com/sitemap.xml
