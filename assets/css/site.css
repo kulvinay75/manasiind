@@ -448,8 +448,11 @@ section.tight { padding: 64px 0; }
 .site-footer .qr-tap { color: #fff; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.2); }
 .site-footer .qr-tap:hover { background: var(--orange); border-color: var(--orange); color: #fff; }
 
-@media (hover: hover) and (pointer: fine) { .qr-tap { display: none; } }
+/* Default (PCs and anything unrecognised): QR code only — it is clickable too.
+   Touch devices: swap the code for the tappable button. */
+.qr .qr-tap { display: none; }
 @media (hover: none), (pointer: coarse) {
+  .qr .qr-tap { display: inline-flex; }
   .qr-code, .qr-desk { display: none; }
   .qr h3 { margin-bottom: 10px; }
 }
